@@ -8,6 +8,9 @@ import 'package:path/path.dart' as p;
 
 import '../data/archive_source.dart';
 import '../data/dat_loader.dart';
+import '../data/dolphin_tool.dart';
+import '../data/file_scanner.dart';
+import '../data/hash_cache.dart';
 import '../data/metadata_repository.dart';
 import '../data/torrent.dart';
 import '../data/torrent_engine.dart';
@@ -144,7 +147,12 @@ final class Pipeline {
       layout: options.layout,
       protectedFolders: options.protect,
     );
-    const auditor = RomAuditor();
+    final auditor = RomAuditor(
+      hasher: StreamingHasher(
+        cache: HashCache(File(p.join(cacheDir, 'hashes.json'))),
+        dolphinTool: DolphinTool.locate(),
+      ),
+    );
 
     for (final dat in await _dats(options)) {
       yield PlatformStarted(dat);

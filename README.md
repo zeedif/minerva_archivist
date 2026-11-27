@@ -34,7 +34,7 @@ No-Intro DATs are not redistributable: download them from Dat-o-Matic into `.min
 | Stage | What it does |
 |---|---|
 | select | Applies the options below and keeps one dump per game. |
-| audit | Matches files to the selection by hash. Zip entries are identified by the CRC-32 and size in the zip directory, without decompressing. |
+| audit | Matches files to the selection by hash. Zip entries are identified by the CRC-32 and size in the zip directory, without decompressing. Compressed images are identified by the dump inside them: a `.chd` by its header, a Z3DS `.zcci` and an Azahar `.bcci` bundle by streaming their contents, and a Dolphin `.rvz`/`.wia`/`.gcz` through DolphinTool (found on the `PATH` or named by `MINERVA_DOLPHIN_TOOL`). Their hashes are kept in `.minerva-cache/hashes.json` and reused while the file is unchanged. |
 | `download` | Fetches missing games from the platform torrent, only the files needed, with per-file progress. Nothing keeps running or seeding afterwards. |
 | `organize` | Renames to the DAT name and applies `--layout`. |
 | `playlists` | Writes an `.m3u` per multi-disc game. |

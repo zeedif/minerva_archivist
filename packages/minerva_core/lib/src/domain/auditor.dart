@@ -273,7 +273,7 @@ final class RomAuditor {
 
         // A loose file is read as a one-entry archive, so both kinds take the same
         // path: an archive can hold several ROMs and needs all of them claimed.
-        final entries = ext == '.zip'
+        final entries = Hasher.archiveExtensions.contains(ext)
             ? await hasher.hashArchive(
                 sf.file,
                 digest: (entry) =>
@@ -294,11 +294,14 @@ final class RomAuditor {
         var claimedHere = false;
         LocatedRom? located;
         for (final e in entries.entries) {
+          // A container standing in for a dump (a .zcci for a .3ds) answers
+          // under the dump's name, so it is not mistaken for a misnamed file.
+          final foundName = e.value.name ?? p.basename(e.key);
           final claim = (
             file: sf.file,
             relativePath: sf.relativePath,
-            foundName: p.basename(e.key),
-            foundFormat: _formatFor(e.key),
+            foundName: foundName,
+            foundFormat: _formatFor(foundName),
           );
           final ref = lookup(e.value);
           if (ref == null) {

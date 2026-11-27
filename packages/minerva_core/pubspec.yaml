@@ -10,7 +10,7 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
-  archive: ^4.0.9
+  archive: ^4.7.1
   crypto: ^3.0.7
   http: ^1.6.0
   libtorrent_dart: ^1.2.0

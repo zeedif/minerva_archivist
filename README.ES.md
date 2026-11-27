@@ -34,7 +34,7 @@ Los DATs de No-Intro no se pueden redistribuir: descárgalos de Dat-o-Matic en `
 | Etapa | Qué hace |
 |---|---|
 | select | Aplica las opciones de abajo y deja un dump por juego. |
-| audit | Empareja archivos con la selección por hash. Las entradas de un zip se identifican por el CRC-32 y el tamaño de su directorio, sin descomprimir. |
+| audit | Empareja archivos con la selección por hash. Las entradas de un zip se identifican por el CRC-32 y el tamaño de su directorio, sin descomprimir. Las imágenes comprimidas se identifican por el volcado que contienen: un `.chd` por su cabecera, un `.zcci` Z3DS y un paquete `.bcci` de Azahar leyendo su contenido en streaming, y un `.rvz`/`.wia`/`.gcz` de Dolphin mediante DolphinTool (en el `PATH` o indicado con `MINERVA_DOLPHIN_TOOL`). Sus hashes se guardan en `.minerva-cache/hashes.json` y se reutilizan mientras el archivo no cambie. |
 | `download` | Baja los juegos que faltan del torrent de la plataforma, solo los archivos necesarios, con progreso por archivo. Nada queda ejecutándose ni sembrando después. |
 | `organize` | Renombra al nombre del DAT y aplica `--layout`. |
 | `playlists` | Escribe un `.m3u` por juego de varios discos. |

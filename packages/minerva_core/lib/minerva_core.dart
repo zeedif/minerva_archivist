@@ -11,13 +11,17 @@ export 'src/models/metadata.dart';
 
 // Data (I/O boundaries + implementations).
 export 'src/data/archive_source.dart';
+export 'src/data/azahar_bundle.dart';
 export 'src/data/torrent_engine.dart';
 export 'src/data/chd_header.dart';
 export 'src/data/dat_mirror.dart';
 export 'src/data/dat_loader.dart';
+export 'src/data/dolphin_tool.dart';
 export 'src/data/file_scanner.dart';
+export 'src/data/hash_cache.dart';
 export 'src/data/metadata_repository.dart';
 export 'src/data/torrent.dart';
+export 'src/data/z3ds_header.dart';
 
 // Domain (pipeline stages; result types live with their producers).
 export 'src/domain/auditor.dart';
