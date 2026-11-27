@@ -7,6 +7,14 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
+/// The name MiNERVA files [system] under in [collection]. GameCube and Wii are
+/// published only as RVZ, the images the MAME-Redump DATs list.
+String archivePlatform(String collection, String system) =>
+    collection == 'Redump' &&
+        (system == 'Nintendo - GameCube' || system == 'Nintendo - Wii')
+    ? '$system - NKit RVZ [zstd-19-128k]'
+    : system;
+
 /// Resolves a MiNERVA platform to its torrent. Every platform is one torrent
 /// holding `Minerva_Myrient/<collection>/<platform>/<game>.zip`.
 final class MinervaArchive {

@@ -293,7 +293,10 @@ final class Pipeline {
     };
     final torrent = await _archive.platformTorrent(
       collection,
-      const SystemNameResolver().baseSystem(dat.header.name),
+      archivePlatform(
+        collection,
+        const SystemNameResolver().baseSystem(dat.header.name),
+      ),
     );
     final manifest = TorrentManifest.parse(torrent);
     final plan = DownloadPlan.match(wanted, manifest);
