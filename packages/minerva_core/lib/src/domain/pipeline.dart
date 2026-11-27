@@ -147,10 +147,16 @@ final class Pipeline {
       layout: options.layout,
       protectedFolders: options.protect,
     );
-    final auditor = RomAuditor(
+    final cache = HashCache(File(p.join(cacheDir, 'hashes.json')));
+    final dolphinTool = DolphinTool.locate();
+    // MAME-Redump lists the RVZ file itself; only Redump, which lists the ISO,
+    // needs the image inside it.
+    RomAuditor auditorFor(DatFile dat) => RomAuditor(
       hasher: StreamingHasher(
-        cache: HashCache(File(p.join(cacheDir, 'hashes.json'))),
-        dolphinTool: DolphinTool.locate(),
+        cache: cache,
+        dolphinTool: dat.header.flavor == DatFlavor.mameRedump
+            ? null
+            : dolphinTool,
       ),
     );
 
@@ -166,6 +172,7 @@ final class Pipeline {
       if (root == null) continue;
 
       final target = DatFile(header: dat.header, games: selection.games);
+      final auditor = auditorFor(dat);
       Future<AuditReport> audit() => auditor.audit(
         dat: target,
         romRoot: root,
