@@ -118,6 +118,11 @@
   "addFolder": "Add folder",
   "searchDepth": "Search depth",
   "searchDepthHelp": "How many folders below the ROM folder are scanned.",
+  "identify": "Recognize files by",
+  "identifyHash": "Hash",
+  "identifyHashHelp": "A file counts only when its contents match the DAT.",
+  "identifyName": "Hash, then name",
+  "identifyNameHelp": "A file named exactly as a missing game counts for it. For platforms whose files can't hash like the DAT's, such as 3DS eShop titles.",
   "unlimited": "Unlimited",
 
   "sectionOneRelease": "Choosing one release per game",

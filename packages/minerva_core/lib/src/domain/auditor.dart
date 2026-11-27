@@ -34,6 +34,17 @@ enum RomStatus {
   unknown,
 }
 
+/// What may identify a file as a DAT entry.
+enum IdentifyMode {
+  /// Its hashes alone.
+  hash,
+
+  /// Its hashes, then its exact DAT name for a game the hashes left missing: for
+  /// a platform whose files cannot hash like the DAT's, such as 3DS eShop titles
+  /// No-Intro lists encrypted.
+  name,
+}
+
 final class AuditedRom {
   const AuditedRom({
     required this.game,
@@ -185,6 +196,8 @@ final class RomAuditor {
 
     /// How many folders below the root are searched; null is unbounded.
     int? maxDepth,
+
+    IdentifyMode identify = IdentifyMode.hash,
   }) async {
     final recognized = catalog ?? dat;
     final indexRoms = <_RomRef>[
@@ -236,6 +249,8 @@ final class RomAuditor {
     // What no DAT entry claims, by SHA-1: a dump RetroAchievements validates may
     // be among it.
     final unlisted = <String, _Claim>{};
+    // The same, by the name each file answers under, for [IdentifyMode.name].
+    final unlistedByName = <String, _Claim>{};
     final library = LibraryIndexBuilder();
 
     _RomRef? lookup(FileHashes h) {
@@ -306,6 +321,7 @@ final class RomAuditor {
           final ref = lookup(e.value);
           if (ref == null) {
             if (e.value.sha1 != null) unlisted[e.value.sha1!] = claim;
+            unlistedByName.putIfAbsent(foundName, () => claim);
             continue;
           }
           located ??= LocatedRom(game: ref.game, rom: ref.rom, file: sf.file);
@@ -331,6 +347,24 @@ final class RomAuditor {
       if (claim == null) continue;
       claimants[_key(g, first)] = [claim];
       unknown.remove(claim.file);
+    }
+
+    // Last and weakest: a file named exactly as a ROM still missing answers for
+    // it, only where the profile accepts names, and only when every unclaimed ROM
+    // of the game is found that way.
+    if (identify == IdentifyMode.name) {
+      for (final g in dat.games) {
+        final open = [
+          for (final r in g.roms)
+            if (!claimants.containsKey(_key(g, r))) r,
+        ];
+        final found = [for (final r in open) unlistedByName[r.name]];
+        if (open.isEmpty || found.contains(null)) continue;
+        for (final (i, r) in open.indexed) {
+          claimants[_key(g, r)] = [found[i]!];
+          unknown.remove(found[i]!.file);
+        }
+      }
     }
 
     final libraryIndex = library.build();

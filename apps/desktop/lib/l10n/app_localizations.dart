@@ -658,6 +658,36 @@ abstract class AppLocalizations {
   /// **'How many folders below the ROM folder are scanned.'**
   String get searchDepthHelp;
 
+  /// No description provided for @identify.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognize files by'**
+  String get identify;
+
+  /// No description provided for @identifyHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Hash'**
+  String get identifyHash;
+
+  /// No description provided for @identifyHashHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A file counts only when its contents match the DAT.'**
+  String get identifyHashHelp;
+
+  /// No description provided for @identifyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hash, then name'**
+  String get identifyName;
+
+  /// No description provided for @identifyNameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A file named exactly as a missing game counts for it. For platforms whose files can\'t hash like the DAT\'s, such as 3DS eShop titles.'**
+  String get identifyNameHelp;
+
   /// No description provided for @unlimited.
   ///
   /// In en, this message translates to:

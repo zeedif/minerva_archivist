@@ -61,6 +61,7 @@ Una carpeta que guarda un juego junto a archivos tuyos (parches, manuales, tradu
 | `--layout` | `zip`, `zip-in-folder`, `extracted`, `extracted-in-folder`. |
 | `--protect carpeta` | Carpetas de primer nivel que nunca se tocan. |
 | `--depth n` | Cuántas carpetas bajo la raíz se recorren; sin límite por defecto. Útil cuando la raíz también contiene árboles profundos que no son ROMs. |
+| `--identify hash\|name` | `hash` (por defecto) reconoce un archivo solo por su contenido. `name` deja además que un archivo con el nombre exacto de un juego que falta cuente por él, para plataformas cuyos archivos no pueden coincidir con el hash del DAT: No-Intro lista cifrados los juegos de la eShop de 3DS, así que un `.zcci` descifrado nunca coincide. |
 
 ## Perfiles
 

@@ -168,6 +168,17 @@ mixin RunOptionsCommand on MinervaCommand {
         help:
             'How many folders below the root are searched for ROMs; 0 is the '
             'root alone. (default: unlimited)',
+      )
+      ..addOption(
+        'identify',
+        allowed: IdentifyMode.values.map((m) => m.name),
+        allowedHelp: const {
+          'hash': 'A file is recognized by its hashes alone.',
+          'name':
+              'Then by its exact DAT name, for a game the hashes left '
+              'missing.',
+        },
+        help: '(default: hash)',
       );
   }
 

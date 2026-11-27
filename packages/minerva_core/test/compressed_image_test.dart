@@ -135,6 +135,26 @@ void main() {
     expect(report.unknownFiles, isEmpty, reason: 'must not be pruned');
   });
 
+  test(
+    'a file whose hash cannot match counts by name only when asked',
+    () async {
+      final other = List<int>.generate(1000, (i) => i % 7);
+      File(p.join(root.path, 'Game (USA).zcci')).writeAsBytesSync(z3ds(other));
+
+      final byHash = await const RomAuditor().audit(dat: dat(), romRoot: root);
+      expect(byHash.missing, hasLength(1));
+      expect(byHash.unknownFiles, hasLength(1));
+
+      final byName = await const RomAuditor().audit(
+        dat: dat(),
+        romRoot: root,
+        identify: IdentifyMode.name,
+      );
+      expect(byName.present.single.status, RomStatus.present);
+      expect(byName.unknownFiles, isEmpty, reason: 'must not be pruned');
+    },
+  );
+
   test('a bundle yields its compressed main image and its CIAs', () async {
     File(p.join(root.path, 'Game (USA).bcci')).writeAsBytesSync(
       tar({'Game (USA).zcci': z3ds(image), 'Game (USA) (Update).cia': update}),

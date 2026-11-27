@@ -166,6 +166,7 @@ final class Pipeline {
         romRoot: root,
         catalog: dat,
         maxDepth: options.depth,
+        identify: options.identify,
       );
       var report = await audit();
       yield AuditFinished(report);

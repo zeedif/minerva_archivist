@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import '../models/dat.dart';
+import 'auditor.dart';
 import 'jsonc.dart';
 import 'organize.dart';
 import 'selection.dart';
@@ -34,6 +35,7 @@ final class RunOptions {
     this.protect = const {},
     this.skip = const {},
     this.depth,
+    this.identify = IdentifyMode.hash,
   });
 
   /// Reads options from decoded JSON.
@@ -97,6 +99,9 @@ final class RunOptions {
         final String text when int.tryParse(text) != null => int.parse(text),
         _ => throw const FormatException('"depth" must be 0 or more.'),
       },
+      identify:
+          _enum(json, 'identify', IdentifyMode.values, (m) => m.name) ??
+          IdentifyMode.hash,
     );
   }
 
@@ -118,13 +123,14 @@ final class RunOptions {
     'protect': protect.toList(),
     'skip': skip.map((v) => v.name).toList(),
     'depth': depth,
+    'identify': identify.name,
   };
 
   /// The option names [RunOptions.fromJson] accepts.
   static const keys = {
     'dat', 'root', 'lang', 'region', 'priority', 'langcount', 'wishlist',
     'wishlist-mode', 'achievements', 'supersets', 'compilations', 'exclude',
-    'layout', 'protect', 'skip', 'depth', //
+    'layout', 'protect', 'skip', 'depth', 'identify', //
   };
 
   /// DAT references: a file, a folder of DATs, or a system name optionally
@@ -151,6 +157,9 @@ final class RunOptions {
 
   /// How many folders below [root] are searched; null is unbounded.
   final int? depth;
+
+  /// Whether a file's DAT name may stand in for hashes that cannot match.
+  final IdentifyMode identify;
 
   static List<String>? _strings(Map<String, Object?> json, String key) =>
       switch (json[key]) {

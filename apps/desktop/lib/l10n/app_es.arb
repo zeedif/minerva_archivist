@@ -98,6 +98,11 @@
   "addFolder": "Añadir carpeta",
   "searchDepth": "Profundidad de búsqueda",
   "searchDepthHelp": "Cuántos niveles de carpetas bajo la carpeta de ROMs se revisan.",
+  "identify": "Reconocer archivos por",
+  "identifyHash": "Hash",
+  "identifyHashHelp": "Un archivo cuenta solo si su contenido coincide con el DAT.",
+  "identifyName": "Hash y luego nombre",
+  "identifyNameHelp": "Un archivo con el nombre exacto de un juego que falta cuenta por él. Para plataformas cuyos archivos no pueden coincidir con el hash del DAT, como los juegos de la eShop de 3DS.",
   "unlimited": "Sin límite",
 
   "sectionOneRelease": "Elegir una versión por juego",

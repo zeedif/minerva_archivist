@@ -370,6 +370,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many folders below the ROM folder are scanned.';
 
   @override
+  String get identify => 'Recognize files by';
+
+  @override
+  String get identifyHash => 'Hash';
+
+  @override
+  String get identifyHashHelp =>
+      'A file counts only when its contents match the DAT.';
+
+  @override
+  String get identifyName => 'Hash, then name';
+
+  @override
+  String get identifyNameHelp =>
+      'A file named exactly as a missing game counts for it. For platforms whose files can\'t hash like the DAT\'s, such as 3DS eShop titles.';
+
+  @override
   String get unlimited => 'Unlimited';
 
   @override

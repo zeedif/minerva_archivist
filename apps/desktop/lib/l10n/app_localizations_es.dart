@@ -373,6 +373,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos niveles de carpetas bajo la carpeta de ROMs se revisan.';
 
   @override
+  String get identify => 'Reconocer archivos por';
+
+  @override
+  String get identifyHash => 'Hash';
+
+  @override
+  String get identifyHashHelp =>
+      'Un archivo cuenta solo si su contenido coincide con el DAT.';
+
+  @override
+  String get identifyName => 'Hash y luego nombre';
+
+  @override
+  String get identifyNameHelp =>
+      'Un archivo con el nombre exacto de un juego que falta cuenta por él. Para plataformas cuyos archivos no pueden coincidir con el hash del DAT, como los juegos de la eShop de 3DS.';
+
+  @override
   String get unlimited => 'Sin límite';
 
   @override

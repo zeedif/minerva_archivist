@@ -151,6 +151,25 @@ class ProfileForm extends StatelessWidget {
               ),
             ),
           ),
+          Field(
+            label: l.identify,
+            child: ChoiceBox<String>(
+              value: draft['identify'] as String? ?? IdentifyMode.hash.name,
+              choices: [
+                (
+                  value: 'hash',
+                  title: l.identifyHash,
+                  detail: l.identifyHashHelp,
+                ),
+                (
+                  value: 'name',
+                  title: l.identifyName,
+                  detail: l.identifyNameHelp,
+                ),
+              ],
+              onChanged: edit('identify'),
+            ),
+          ),
         ],
       ),
       Section(

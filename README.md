@@ -61,6 +61,7 @@ A folder that holds a game next to files of your own (patches, manuals, translat
 | `--layout` | `zip`, `zip-in-folder`, `extracted`, `extracted-in-folder`. |
 | `--protect folder` | Top-level folders never touched. |
 | `--depth n` | How many folders below the root are searched; unlimited by default. Useful when the root also holds deep trees that are not ROMs. |
+| `--identify hash\|name` | `hash` (default) recognizes a file by its contents alone. `name` then lets a file named exactly as a missing game count for it, for a platform whose files cannot hash like the DAT's: No-Intro lists 3DS eShop titles encrypted, so a decrypted `.zcci` never matches. |
 
 ## Profiles
 
