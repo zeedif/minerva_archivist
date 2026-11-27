@@ -154,6 +154,11 @@ final class Pipeline {
       ),
     );
 
+    // A profile may audit one root against several DATs; pruning waits for all
+    // of them so no DAT trashes a file another one claims.
+    final reports = <AuditReport>[];
+    final fetchedAll = <String>{};
+
     for (final dat in await _dats(options)) {
       yield PlatformStarted(dat);
       final selection = await _select(dat, options, wishlist);
@@ -233,20 +238,30 @@ final class Pipeline {
         );
       }
 
-      if (runs(Stage.prune)) {
-        yield PruneFinished(
-          await const TrashPruner().prune(
-            report: report,
-            romRoot: root,
-            protectedFolders: organize
-                .protecting(report.library.curatedFolders)
-                .protectedFolders,
-            keep: {for (final f in fetched) p.canonicalize(f.path)},
-            dryRun: !apply,
-          ),
-          report.duplicatesInCuratedFolders(root),
-        );
-      }
+      reports.add(report);
+      fetchedAll.addAll([for (final f in fetched) p.canonicalize(f.path)]);
+    }
+
+    if (root != null && reports.isNotEmpty && runs(Stage.prune)) {
+      final last = reports.last;
+      Set<String> prunable(AuditReport r) => {
+        for (final f in r.prunable(root)) p.canonicalize(f.path),
+      };
+      final condemned = reports
+          .map(prunable)
+          .reduce((a, b) => a.intersection(b));
+      yield PruneFinished(
+        await const TrashPruner().prune(
+          report: last,
+          romRoot: root,
+          protectedFolders: organize
+              .protecting(last.library.curatedFolders)
+              .protectedFolders,
+          keep: {...fetchedAll, ...prunable(last).difference(condemned)},
+          dryRun: !apply,
+        ),
+        last.duplicatesInCuratedFolders(root),
+      );
     }
   }
 
